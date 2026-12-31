@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-espresso: #4e2a1e;
@@ -22,7 +22,10 @@
       min-height: 100vh;
       font-family: 'Inter', sans-serif;
       color: var(--ink-brown);
-      background: linear-gradient(135deg, #5a3122 0%, #3f2117 100%);
+      background:
+        radial-gradient(rgba(255, 235, 205, 0.06) 1px, transparent 1px),
+        linear-gradient(135deg, #5a3122 0%, #3f2117 100%);
+      background-size: 26px 26px, 100% 100%;
       overflow-x: hidden;
     }
     .font-script { font-family: 'Great Vibes', cursive; }
@@ -34,15 +37,20 @@
     .view-section { display: none; }
     .view-section.active { display: flex; }
     .cake-card {
-      background: rgba(84, 42, 28, 0.82);
+      background: rgba(84, 42, 28, 0.84);
       border: 1.5px solid var(--gold-accent);
       transition: transform 0.2s ease, background 0.2s ease;
+      cursor: pointer;
     }
-    .cake-card:hover { transform: translateY(-4px); background: rgba(110, 56, 38, 0.95); }
+    .cake-card:hover {
+      transform: translateY(-4px);
+      background: rgba(110, 56, 38, 0.96);
+    }
     .btn-back {
       background: var(--paper-cream);
       color: var(--bg-espresso);
       border: 1.5px solid var(--gold-accent);
+      cursor: pointer;
     }
   </style>
 </head>
@@ -51,77 +59,4 @@
     <!-- HOME -->
     <section id="view-home" class="view-section active w-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#643222] via-[#51261a] to-[#3f1c13] p-8 sm:p-12 flex-col items-center text-center border border-[#c9a15d]/40">
       <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b]">2026 Memories &rarr; 2027</p>
-      <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] mt-1">Happy New Year 2027</h1>
-
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-2xl">
-        <button type="button" data-target="view-letter" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">2027 Letter</button>
-        <button type="button" data-target="view-gallery" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">2026 Memories</button>
-        <button type="button" data-target="view-music" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">Soundtrack</button>
-        <button type="button" data-target="view-favorite" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">Favorite Pic</button>
-      </div>
-    </section>
-
-    <!-- LETTER -->
-    <section id="view-letter" class="view-section w-full rounded-3xl overflow-hidden parchment flex-col md:flex-row">
-      <div class="w-full md:w-[38%] bg-[#556b4d] p-6 flex flex-col items-center justify-center">
-        <div class="bg-[#fbf5e6] p-3 pb-6 rounded-sm shadow-xl max-w-[230px] w-full">
-          <img src="./1000819524.jpg" alt="Nur Fatin Afiqah & Muhammad Najmi" class="w-full aspect-[4/5] object-cover rounded-sm" onerror="this.src='https://placehold.co/480x600/f3e6cc/4e2a1e?text=1000819524.jpg'" />
-          <p class="font-script text-2xl text-center text-[#4e2a1e] mt-3">Untuk Cinta Saya</p>
-        </div>
-      </div>
-      <div class="flex-1 p-6 sm:p-10 flex flex-col justify-between gap-6">
-        <div>
-          <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324] mb-4">Dear 2027,</h2>
-          <div class="font-serif-vintage text-lg leading-relaxed text-[#3d251b] space-y-3 max-h-[340px] overflow-y-auto pr-2">
-            <p>Khas untuk Nur Fatin Afiqah Binti Mohd Fauzi, wahai cinta yang manis dan cantik. First of all, manja mintak maaf atas segala kesalahan manja yang buatkan sayang moody dan merajuk, serta malam ni manja tak dapat kotakan janji untuk keluar dengan cinta.</p>
-            <p>Untuk akhir tahun 2026, i bersyukur dan happy sangat dapat bertemu dengan cinta, dan melangkah ke permulaan 2027 bersama cinta. Insya-Allah i akan usaha untuk halalkan cinta.</p>
-            <p class="font-script text-3xl text-[#6b3324] pt-2">— Muhammad Najmi</p>
-          </div>
-        </div>
-        <button type="button" data-target="view-home" class="nav-btn btn-back self-start px-5 py-2 rounded-full text-sm font-medium">&larr; Kembali</button>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="view-gallery" class="view-section w-full rounded-3xl overflow-hidden parchment p-6 sm:p-10 flex-col gap-6">
-      <div class="flex items-center justify-between">
-        <h2 class="font-script text-4xl text-[#6b3324]">2026 Memories</h2>
-        <button type="button" data-target="view-home" class="nav-btn btn-back px-4 py-1.5 rounded-full text-sm">&larr; Kembali</button>
-      </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        <img src="./IMG-20261205-WA0079.jpg" alt="Memory 1" class="w-full aspect-square object-cover rounded-xl bg-[#e8d5c0]" />
-        <img src="./IMG-20261205-WA0081.jpg" alt="Memory 2" class="w-full aspect-square object-cover rounded-xl bg-[#e8d5c0]" />
-        <img src="./IMG-20261208-WA0112.jpg" alt="Memory 3" class="w-full aspect-square object-cover rounded-xl bg-[#e8d5c0]" />
-      </div>
-    </section>
-
-    <!-- MUSIC -->
-    <section id="view-music" class="view-section w-full rounded-3xl overflow-hidden parchment p-6 sm:p-10 flex-col gap-6">
-      <div class="flex items-center justify-between">
-        <h2 class="font-script text-4xl text-[#6b3324]">Soundtrack of 2026</h2>
-        <button type="button" data-target="view-home" class="nav-btn btn-back px-4 py-1.5 rounded-full text-sm">&larr; Kembali</button>
-      </div>
-      <p class="font-serif-vintage text-xl text-[#3d251b]">Lagu-lagu yang menemani perjalanan 2026 kita menuju 2027.</p>
-    </section>
-
-    <!-- FAVORITE -->
-    <section id="view-favorite" class="view-section w-full rounded-3xl overflow-hidden parchment p-6 sm:p-10 flex-col items-center gap-6 text-center">
-      <h2 class="font-script text-4xl text-[#6b3324]">Favorite Pic</h2>
-      <img src="./IMG-20261212-WA0024.jpg" alt="Favorite Pic" class="w-56 aspect-[4/5] object-cover rounded-2xl shadow-lg bg-[#e8d5c0]" />
-      <button type="button" data-target="view-home" class="nav-btn btn-back px-5 py-2 rounded-full text-sm">&larr; Kembali</button>
-    </section>
-  </main>
-
-  <script>
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-target');
-        document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
-        const target = document.getElementById(targetId);
-        if (target) target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-  </script>
-</body>
-</html>
+      <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] mt-1">Happy
