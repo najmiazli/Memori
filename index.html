@@ -148,7 +148,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: GALLERY (GAMBAR BERDUA) -->
+    <!-- VIEW 3: GALLERY (6 GAMBAR BERDUA SAHAJA) -->
     <section id="view-gallery" class="view-section rounded-3xl overflow-hidden parchment min-h-[520px] flex-col md:flex-row">
       <div class="w-full md:w-[34%] polka-panel p-6 flex flex-row md:flex-col items-center justify-center gap-5 border-b-4 md:border-b-0 md:border-r-4 border-[#fbf5e6]">
         <div class="photo-slot w-28 h-32 sm:w-36 sm:h-40 rounded-[50%] border-4 border-[#fbf5e6] shadow-lg" data-slot="gal-oval-1"></div>
@@ -170,7 +170,7 @@
       </div>
     </section>
 
-    <!-- VIEW 4: FAVORITE PIC (6 GAMBAR SOLO) -->
+    <!-- VIEW 4: FAVORITE PIC (6 GAMBAR SOLO SAHAJA) -->
     <section id="view-favorite" class="view-section rounded-3xl overflow-hidden parchment min-h-[520px] flex-col p-6 sm:p-10 gap-6">
       <div class="flex items-center justify-between">
         <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324]">Favorite Pic</h2>
@@ -184,7 +184,10 @@
     (function () {
       const SOLO_FOLDER = 'Gambar sorang';
 
-      // Gantikan 6 nama fail di bawah dengan nama sebenar di dalam folder "Gambar sorang"
+      // 1 gambar khas untuk Letter (tidak diulang dalam Memories / Favorite)
+      const LETTER_PHOTO = 'IMG-20261214-WA0055.jpg';
+
+      // 6 gambar solo sahaja dalam folder "Gambar sorang" (ganti ikut nama fail sebenar)
       const FAVORITE_FILES = [
         'NAMA_GAMBAR_1.jpg',
         'NAMA_GAMBAR_2.jpg',
@@ -194,27 +197,14 @@
         'NAMA_GAMBAR_6.jpg'
       ];
 
-      // Senarai gambar berdua di root repositori Memori
+      // 6 gambar berdua sahaja di root repositori Memori (tiada pendua)
       const GALLERY_FILES = [
         'IMG-20261205-WA0079.jpg',
         'IMG-20261205-WA0081.jpg',
         'IMG-20261208-WA0112.jpg',
         'IMG-20261212-WA0024.jpg',
         'IMG-20261214-WA0051.jpg',
-        'IMG-20261214-WA0053.jpg',
-        'IMG-20261214-WA0055.jpg',
-        'IMG-20261214-WA0150.jpg',
-        'IMG-20261214-WA0164.jpg',
-        'IMG-20261214-WA0180.jpg',
-        'IMG-20261214-WA0186.jpg',
-        'IMG-20261214-WA0210.jpg',
-        'IMG-20261215-WA0326.jpg',
-        'IMG-20261215-WA0346.jpg',
-        'IMG-20261216-WA0101.jpg',
-        'IMG-20261222-WA0020.jpg',
-        'IMG-20261224-WA0070.jpg',
-        'IMG-20261224-WA0071.jpg',
-        'IMG-20261228-WA0054.jpg'
+        'IMG-20261214-WA0053.jpg'
       ];
 
       function makePlaceholderDataUrl(label) {
@@ -234,102 +224,4 @@
         return canvas.toDataURL('image/png');
       }
 
-      function attachImg(slot, candidates, alt, fallbackLabel) {
-        if (!slot) return;
-        slot.innerHTML = '';
-        const img = document.createElement('img');
-        img.alt = alt;
-        img.loading = 'eager';
-
-        let idx = 0;
-        function tryNext() {
-          if (idx < candidates.length) {
-            img.src = candidates[idx++];
-          } else {
-            img.onerror = null;
-            img.src = makePlaceholderDataUrl(fallbackLabel);
-          }
-        }
-        img.onerror = tryNext;
-        tryNext();
-        slot.appendChild(img);
-      }
-
-      function showView(targetId) {
-        const sections = document.querySelectorAll('.view-section');
-        sections.forEach((sec) => sec.classList.remove('active'));
-        const target = document.getElementById(targetId);
-        if (target) target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.nav-btn');
-        if (!btn) return;
-        const targetId = btn.getAttribute('data-target');
-        if (targetId) {
-          e.preventDefault();
-          showView(targetId);
-        }
-      });
-
-      attachImg(
-        document.querySelector('[data-slot="letter-photo"]'),
-        ['./IMG-20261214-WA0055.jpg', './IMG-20261214-WA0053.jpg'],
-        'Gambar kami berdua',
-        'Letter Photo'
-      );
-
-      attachImg(
-        document.querySelector('[data-slot="gal-oval-1"]'),
-        ['./IMG-20261214-WA0150.jpg', './IMG-20261214-WA0051.jpg'],
-        'Foto 1',
-        'Foto 1'
-      );
-
-      attachImg(
-        document.querySelector('[data-slot="gal-heart"]'),
-        ['./IMG-20261214-WA0164.jpg', './IMG-20261214-WA0055.jpg'],
-        'Hati',
-        'Hati'
-      );
-
-      const galleryGrid = document.getElementById('galleryGrid');
-      if (galleryGrid) {
-        GALLERY_FILES.forEach((file, i) => {
-          const card = document.createElement('div');
-          card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm';
-          const slot = document.createElement('div');
-          slot.className = 'photo-slot aspect-square w-full rounded-sm';
-          attachImg(slot, [`./${encodeURI(file)}`], `Memory ${i + 1}`, `Kenangan #${i + 1}`);
-          card.appendChild(slot);
-          galleryGrid.appendChild(card);
-        });
-      }
-
-      const favoriteGrid = document.getElementById('favoriteGrid');
-      if (favoriteGrid) {
-        FAVORITE_FILES.forEach((file, i) => {
-          const card = document.createElement('figure');
-          card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm border border-[#c9a15d]/40';
-          const slot = document.createElement('div');
-          slot.className = 'photo-slot aspect-[4/5] w-full rounded-sm';
-          const fallbackRoot = GALLERY_FILES[i % GALLERY_FILES.length];
-          attachImg(
-            slot,
-            [`./${encodeURI(SOLO_FOLDER)}/${encodeURI(file)}`, `./${encodeURI(fallbackRoot)}`],
-            `Favorite ${i + 1}`,
-            `Favorite #${i + 1}`
-          );
-          const cap = document.createElement('figcaption');
-          cap.className = 'font-hand text-center text-sm text-[#4e2a1e] mt-2';
-          cap.textContent = `Favorite #${i + 1}`;
-          card.appendChild(slot);
-          card.appendChild(cap);
-          favoriteGrid.appendChild(card);
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+      function attachImg(slot, src, alt,
