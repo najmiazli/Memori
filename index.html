@@ -4,431 +4,124 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year 2027 — Our 2026 Memories</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts for Vintage Script, Serif & Clean Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --bg-espresso: #4e2a1e;
-      --bg-cocoa: #6b3e2e;
       --paper-cream: #fbf5e6;
       --paper-warm: #f3e6cc;
       --gold-accent: #c9a15d;
       --ink-brown: #3d251b;
-      --sage-accent: #556b4d;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: 'Inter', sans-serif;
       color: var(--ink-brown);
-      background-color: var(--bg-espresso);
-      /* Subtle vintage kraft / polka texture via CSS gradients */
-      background-image:
-        radial-gradient(rgba(255, 235, 205, 0.06) 1px, transparent 1px),
-        radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1px),
-        linear-gradient(135deg, #5a3122 0%, #3f2117 100%);
-      background-size: 26px 26px, 26px 26px, 100% 100%;
-      background-position: 0 0, 13px 13px, 0 0;
+      background: linear-gradient(135deg, #5a3122 0%, #3f2117 100%);
       overflow-x: hidden;
     }
-
-    /* Typography helpers */
     .font-script { font-family: 'Great Vibes', cursive; }
     .font-serif-vintage { font-family: 'Cormorant Garamond', serif; }
-    .font-hand { font-family: 'Patrick Hand', cursive; }
-
-    /* Decorative plaid sidebar ribbon */
-    .plaid-ribbon {
-      background-color: #c8b28e;
-      background-image:
-        repeating-linear-gradient(90deg, rgba(107, 62, 46, 0.28) 0px, rgba(107, 62, 46, 0.28) 10px, transparent 10px, transparent 24px),
-        repeating-linear-gradient(0deg, rgba(107, 62, 46, 0.28) 0px, rgba(107, 62, 46, 0.28) 10px, transparent 10px, transparent 24px),
-        repeating-linear-gradient(90deg, rgba(251, 245, 230, 0.35) 0px, rgba(251, 245, 230, 0.35) 2px, transparent 2px, transparent 12px);
-    }
-
-    /* Decorative polka-dot panel */
-    .polka-panel {
-      background-color: #6b3324;
-      background-image: radial-gradient(rgba(251, 245, 230, 0.35) 1.6px, transparent 1.6px);
-      background-size: 16px 16px;
-    }
-
-    /* Lace border strip */
-    .lace-border {
-      background-image: radial-gradient(circle at 8px 8px, #fbf5e6 6px, transparent 6.5px);
-      background-size: 16px 16px;
-    }
-
-    /* Cream parchment card */
     .parchment {
       background-color: var(--paper-cream);
-      background-image:
-        linear-gradient(rgba(139, 94, 52, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at top left, rgba(201, 161, 93, 0.08), transparent 60%);
-      background-size: 100% 28px, 100% 100%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(139, 94, 52, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
     }
-
-    /* Masking tape corner accent */
-    .tape {
-      position: absolute;
-      width: 68px;
-      height: 22px;
-      background: rgba(243, 230, 204, 0.72);
-      border-left: 2px dashed rgba(139, 94, 52, 0.18);
-      border-right: 2px dashed rgba(139, 94, 52, 0.18);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      backdrop-filter: blur(2px);
-      z-index: 15;
-    }
-
-    /* Smooth view transitions */
-    .view-section {
-      display: none;
-      opacity: 0;
-      transform: translateY(14px) scale(0.99);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .view-section.active {
-      display: flex;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    /* Clickable cake card hover */
+    .view-section { display: none; }
+    .view-section.active { display: flex; }
     .cake-card {
-      background: rgba(84, 42, 28, 0.78);
+      background: rgba(84, 42, 28, 0.82);
       border: 1.5px solid var(--gold-accent);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    .cake-card:hover {
-      transform: translateY(-6px) scale(1.03);
-      background: rgba(110, 56, 38, 0.92);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38), 0 0 0 3px rgba(201, 161, 93, 0.25);
-    }
-
-    .cake-card:active {
-      transform: translateY(-2px) scale(0.98);
-    }
-
-    /* Vintage Back button */
+    .cake-card:hover { transform: translateY(-4px); background: rgba(110, 56, 38, 0.95); }
     .btn-back {
       background: var(--paper-cream);
       color: var(--bg-espresso);
       border: 1.5px solid var(--gold-accent);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-      transition: all 0.2s ease;
-    }
-
-    .btn-back:hover {
-      background: var(--paper-warm);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-    }
-
-    /* Uploadable photo slot */
-    .photo-slot {
-      position: relative;
-      cursor: pointer;
-      overflow: hidden;
-      background-color: #ebe0cc;
-      background-image: linear-gradient(135deg, #f2e8d5 0%, #e1d1b5 100%);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .photo-slot:hover .photo-overlay {
-      opacity: 1;
-    }
-
-    .photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(61, 37, 27, 0.58);
-      color: #fbf5e6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      text-align: center;
-      padding: 6px;
-    }
-
-    /* Heart-shaped locket clip */
-    .heart-clip {
-      clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
-    }
-
-    /* Editable text highlight on hover */
-    [contenteditable="true"] {
-      outline: none;
-      border-radius: 6px;
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    [contenteditable="true"]:hover,
-    [contenteditable="true"]:focus {
-      background: rgba(201, 161, 93, 0.14);
-      box-shadow: 0 0 0 2px rgba(201, 161, 93, 0.35);
-    }
-
-    /* Clean recording mode hides upload overlays & edit outlines */
-    body.hide-hints [contenteditable="true"]:hover,
-    body.hide-hints [contenteditable="true"]:focus {
-      background: transparent;
-      box-shadow: none;
-    }
-
-    body.hide-hints .photo-overlay {
-      display: none;
-    }
-
-    /* Gentle floating animation for decorative sparkles */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(4deg); }
-    }
-
-    .animate-float {
-      animation: floatSlow 4.2s ease-in-out infinite;
-    }
-
-    /* Subtle gold confetti fall */
-    @keyframes confettiFall {
-      0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(560px) rotate(280deg); opacity: 0; }
-    }
-
-    .confetti-piece {
-      position: absolute;
-      top: -12px;
-      border-radius: 2px;
-      pointer-events: none;
-      animation: confettiFall linear infinite;
-    }
-
-    /* Subtle pulse for active music equalizer */
-    @keyframes eqPulse {
-      0%, 100% { height: 6px; }
-      50% { height: 18px; }
-    }
-
-    .eq-bar {
-      width: 3px;
-      height: 6px;
-      background: #1ed760;
-      border-radius: 99px;
-      transition: height 0.2s ease;
-    }
-
-    .playing .eq-bar:nth-child(1) { animation: eqPulse 0.7s ease-in-out infinite 0s; }
-    .playing .eq-bar:nth-child(2) { animation: eqPulse 0.6s ease-in-out infinite 0.18s; }
-    .playing .eq-bar:nth-child(3) { animation: eqPulse 0.8s ease-in-out infinite 0.32s; }
-
-    /* Custom Toast Notification */
-    #toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 60;
-    }
-
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
     }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center min-h-screen p-3 sm:p-6 pb-20">
+<body class="flex items-center justify-center min-h-screen p-4">
+  <main class="w-full max-w-4xl">
+    <!-- HOME -->
+    <section id="view-home" class="view-section active w-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#643222] via-[#51261a] to-[#3f1c13] p-8 sm:p-12 flex-col items-center text-center border border-[#c9a15d]/40">
+      <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b]">2026 Memories &rarr; 2027</p>
+      <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] mt-1">Happy New Year 2027</h1>
 
-  <!-- Hidden reusable file inputs for images and audio -->
-  <input id="imageInput" type="file" accept="image/*" class="hidden" />
-  <input id="audioInput" type="file" accept="audio/*" class="hidden" />
-
-  <!-- Main Scrapbook Stage -->
-  <main class="w-full max-w-4xl relative flex items-center justify-center">
-
-    <!-- =========================================================
-         VIEW 1: HOME (MENU WITH 4 CLICKABLE CARDS)
-         ========================================================= -->
-    <section id="view-home" class="view-section active w-full relative rounded-3xl overflow-hidden shadow-2xl border border-[#c9a15d]/40 min-h-[500px] sm:min-h-[540px]">
-      <!-- Left vintage plaid decorative ribbon -->
-      <div class="hidden sm:block w-24 md:w-32 plaid-ribbon relative border-r-2 border-[#fbf5e6]/40 shrink-0">
-        <!-- Decorative SVG bow -->
-        <div class="absolute top-6 left-1/2 -translate-x-1/2 animate-float">
-          <svg width="56" height="44" viewBox="0 0 64 48" fill="none">
-            <path d="M32 24C20 10 6 10 6 24C6 36 20 36 32 24Z" fill="#fbf5e6" stroke="#b06b57" stroke-width="2.5"/>
-            <path d="M32 24C44 10 58 10 58 24C58 36 44 36 32 24Z" fill="#fbf5e6" stroke="#b06b57" stroke-width="2.5"/>
-            <circle cx="32" cy="24" r="6" fill="#d97b66" stroke="#7d3f31" stroke-width="2"/>
-            <path d="M27 29L18 44" stroke="#b06b57" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M37 29L46 44" stroke="#b06b57" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <!-- Decorative heart sticker -->
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-80">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="#d97b66">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Main brown menu canvas -->
-      <div class="flex-1 relative bg-gradient-to-br from-[#643222] via-[#51261a] to-[#3f1c13] flex flex-col items-center justify-center px-6 py-12 sm:px-10 text-center">
-        <!-- Subtle gold confetti accents -->
-        <span class="confetti-piece w-2 h-3 bg-[#e5c47b]" style="left: 14%; animation-duration: 7.5s; animation-delay: 0s;"></span>
-        <span class="confetti-piece w-2.5 h-2 bg-[#f3e6cc]" style="left: 36%; animation-duration: 8.8s; animation-delay: 2.1s;"></span>
-        <span class="confetti-piece w-1.5 h-3 bg-[#c9a15d]" style="left: 62%; animation-duration: 6.9s; animation-delay: 1.2s;"></span>
-        <span class="confetti-piece w-2 h-2 bg-[#e5c47b]" style="left: 84%; animation-duration: 9.2s; animation-delay: 3.4s;"></span>
-
-        <!-- Masking tape corners -->
-        <div class="tape -top-2 left-8 -rotate-12"></div>
-        <div class="tape -bottom-2 right-10 -rotate-6"></div>
-
-        <!-- Floating decorative stars -->
-        <svg class="w-7 h-7 text-[#f3e6cc]/70 absolute top-8 right-10 animate-float" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
-        </svg>
-        <svg class="w-5 h-5 text-[#c9a15d]/80 absolute bottom-12 left-10 animate-float" style="animation-delay: 1.2s;" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
-        </svg>
-
-        <!-- Editable Header -->
-        <div class="relative z-10">
-          <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b] mb-1" contenteditable="true">
-            2026 Memories &rarr; 2027
-          </p>
-          <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)] leading-tight" contenteditable="true">
-            Happy New Year 2027
-          </h1>
-        </div>
-
-        <!-- 4 Clickable Cards -->
-        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-2xl relative z-10">
-          <!-- Card 1: Letter -->
-          <button data-target="view-letter" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <path d="M12 50L52 26L68 38L28 62L12 50Z" fill="#fbf5e6"/>
-              <path d="M12 50L28 62V52L12 40V50Z" fill="#d97b66"/>
-              <path d="M28 62L68 38V28L28 52V62Z" fill="#f3dfc1"/>
-              <path d="M28 52L68 28L52 16L12 40L28 52Z" fill="#fffaf0"/>
-              <path d="M28 45L68 21" stroke="#d97b66" stroke-width="3"/>
-              <circle cx="40" cy="27" r="6" fill="#c9463b"/>
-              <path d="M36 22C38 19 42 19 44 22" stroke="#556b4d" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">2027 Letter</span>
-          </button>
-
-          <!-- Card 2: Gallery -->
-          <button data-target="view-gallery" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <rect x="18" y="42" width="44" height="20" rx="4" fill="#c9463b"/>
-              <rect x="18" y="38" width="44" height="8" rx="4" fill="#fffaf0"/>
-              <rect x="24" y="26" width="32" height="14" rx="4" fill="#b33d33"/>
-              <path d="M24 28C28 34 33 26 37 32C41 26 47 34 52 28C54 26 56 26 56 26V24C56 21.8 54.2 20 52 20H28C25.8 20 24 21.8 24 24V28Z" fill="#fffaf0"/>
-              <circle cx="40" cy="17" r="5" fill="#d94e43"/>
-              <circle cx="31" cy="20" r="3" fill="#e89a90"/>
-              <circle cx="49" cy="20" r="3" fill="#e89a90"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">2026 Memories</span>
-          </button>
-
-          <!-- Card 3: Music -->
-          <button data-target="view-music" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <ellipse cx="40" cy="52" rx="24" ry="11" fill="#e8c8c0"/>
-              <path d="M18 49C18 32 28 24 40 24C52 24 62 32 62 49C62 56 52 60 40 60C28 60 18 56 18 49Z" fill="#fff4eb"/>
-              <path d="M32 30C35 22 45 22 48 30C44 35 36 35 32 30Z" fill="#d9534f"/>
-              <circle cx="33" cy="46" r="2.2" fill="#4e2a1e"/>
-              <circle cx="47" cy="46" r="2.2" fill="#4e2a1e"/>
-              <ellipse cx="28" cy="50" rx="3" ry="1.8" fill="#f0a8a2"/>
-              <ellipse cx="52" cy="50" rx="3" ry="1.8" fill="#f0a8a2"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">Soundtrack of 2026</span>
-          </button>
-
-          <!-- Card 4: Favorite Picture of You -->
-          <button data-target="view-favorite" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <rect x="16" y="14" width="48" height="54" rx="4" transform="rotate(-6 40 41)" fill="#fbf5e6" stroke="#c9a15d" stroke-width="2"/>
-              <rect x="21" y="20" width="38" height="34" rx="2" transform="rotate(-6 40 41)" fill="#e8d5c0"/>
-              <path d="M40 47l-1.2-1.1C34.2 41.8 31 38.9 31 35.4 31 32.6 33.2 30.5 35.9 30.5c1.5 0 3 .7 4.1 1.9 1.1-1.2 2.6-1.9 4.1-1.9 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-7.8 10.5L40 47z" fill="#c9463b" transform="rotate(-6 40 41)"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">Favorite Pic</span>
-          </button>
-        </div>
-
-        <!-- Prompt under cards -->
-        <div class="mt-9 flex flex-col items-center relative z-10">
-          <p class="font-script text-2xl sm:text-3xl text-[#f3e6cc]">Click one to open for 2027 ✨</p>
-          <svg class="w-40 sm:w-56 h-5 text-[#c9a15d]" viewBox="0 0 200 20" fill="none">
-            <path d="M4 12C24 2 44 20 64 10C84 0 104 18 124 10C144 2 164 18 196 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-2xl">
+        <button type="button" data-target="view-letter" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">2027 Letter</button>
+        <button type="button" data-target="view-gallery" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">2026 Memories</button>
+        <button type="button" data-target="view-music" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">Soundtrack</button>
+        <button type="button" data-target="view-favorite" class="nav-btn cake-card rounded-2xl p-5 text-[#fbf5e6] font-serif-vintage italic text-lg">Favorite Pic</button>
       </div>
     </section>
 
-    <!-- =========================================================
-         VIEW 2: LETTER / LOVE NOTE
-         ========================================================= -->
-    <section id="view-letter" class="view-section w-full relative rounded-3xl overflow-hidden parchment min-h-[520px] flex-col md:flex-row">
-      <!-- Left green/sage vintage photo panel -->
-      <div class="w-full md:w-[38%] bg-[#556b4d] relative p-6 sm:p-8 flex flex-col items-center justify-center border-b-4 md:border-b-0 md:border-r-4 border-[#fbf5e6]">
-        <div class="hidden md:block absolute top-0 -right-2 bottom-0 w-4 lace-border"></div>
-        <div class="tape top-3 left-4 -rotate-12"></div>
-
-        <!-- Clickable Polaroid Photo Slot -->
-        <div class="bg-[#fbf5e6] p-3 pb-7 rounded-sm shadow-xl -rotate-2 max-w-[230px] w-full">
-          <div class="photo-slot aspect-[4/5] w-full rounded-sm" data-slot="letter-photo">
-            <img src="https://placehold.co/480x600/f3e6cc/4e2a1e?text=1000819524.jpg" alt="Nur Fatin Afiqah & Muhammad Najmi" onerror="this.style.display='none'" />
-            <div class="photo-overlay">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-              </svg>
-              <span>Tukar Gambar</span>
-            </div>
-          </div>
-          <p class="font-script text-2xl text-center text-[#4e2a1e] mt-3" contenteditable="true">Untuk Cinta Saya</p>
+    <!-- LETTER -->
+    <section id="view-letter" class="view-section w-full rounded-3xl overflow-hidden parchment flex-col md:flex-row">
+      <div class="w-full md:w-[38%] bg-[#556b4d] p-6 flex flex-col items-center justify-center">
+        <div class="bg-[#fbf5e6] p-3 pb-6 rounded-sm shadow-xl max-w-[230px] w-full">
+          <img src="./1000819524.jpg" alt="Nur Fatin Afiqah & Muhammad Najmi" class="w-full aspect-[4/5] object-cover rounded-sm" onerror="this.src='https://placehold.co/480x600/f3e6cc/4e2a1e?text=1000819524.jpg'" />
+          <p class="font-script text-2xl text-center text-[#4e2a1e] mt-3">Untuk Cinta Saya</p>
         </div>
       </div>
-
-      <!-- Right parchment editable letter panel -->
-      <div class="flex-1 p-6 sm:p-10 md:p-12 flex flex-col justify-between relative">
+      <div class="flex-1 p-6 sm:p-10 flex flex-col justify-between gap-6">
         <div>
-          <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324] mb-4" contenteditable="true">
-            Dear 2027,
-          </h2>
-          <div class="font-serif-vintage text-base sm:text-lg md:text-xl leading-relaxed text-[#3d251b] space-y-3 p-2 -ml-2 max-h-[340px] overflow-y-auto pr-2" contenteditable="true">
-            <p>
-              Khas untuk Nur Fatin Afiqah Binti Mohd Fauzi, wahai cinta yang manis dan cantik🥹🥹💕first of all, manja mintak maaf for everything kesalahan manja yang buatkan sayang moody and merajuk always tak jaga perasaan cinta🥹🥹, lagi ii time akhir tahun ni malam ni i tak dapat nak kotakan janji i untuk keluar dengan cinta😔☹️☹️manja mintak maaf sangat ii🫠🫠manja rasa serba salah sebab dah janji tapi tak tunaikan😭😭🙏🙏.
-            </p>
-            <p>
-              Untuk akhir tahun 2026, i bersyukur and happy sangat ii dapat bertemu dengan cinta, pengakhiran tahun yang i bersyukur dapat jumpa dengan cinta🥹🥹🫶 dan juga permulaan tahun 2027 dengan cinta🥹💕💕i bersyukur sangat ii🥹🥹🫶. So everything i will usaha untuk halalkan cinta. And i mintak maaf kalau i lambat jumpa dengan you, 
+          <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324] mb-4">Dear 2027,</h2>
+          <div class="font-serif-vintage text-lg leading-relaxed text-[#3d251b] space-y-3 max-h-[340px] overflow-y-auto pr-2">
+            <p>Khas untuk Nur Fatin Afiqah Binti Mohd Fauzi, wahai cinta yang manis dan cantik. First of all, manja mintak maaf atas segala kesalahan manja yang buatkan sayang moody dan merajuk, serta malam ni manja tak dapat kotakan janji untuk keluar dengan cinta.</p>
+            <p>Untuk akhir tahun 2026, i bersyukur dan happy sangat dapat bertemu dengan cinta, dan melangkah ke permulaan 2027 bersama cinta. Insya-Allah i akan usaha untuk halalkan cinta.</p>
+            <p class="font-script text-3xl text-[#6b3324] pt-2">— Muhammad Najmi</p>
+          </div>
+        </div>
+        <button type="button" data-target="view-home" class="nav-btn btn-back self-start px-5 py-2 rounded-full text-sm font-medium">&larr; Kembali</button>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="view-gallery" class="view-section w-full rounded-3xl overflow-hidden parchment p-6 sm:p-10 flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h2 class="font-script text-4xl text-[#6b3324]">2026 Memories</h2>
+        <button type="button" data-target="view-home" class="nav-btn btn-back px-4 py-1.5 rounded-full text-sm">&larr; Kembali</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <img src="./IMG-20261205-WA0079.jpg" alt="Memory 1" class="w-full aspect-square object-cover rounded-xl bg-[#e8d5c0]" />
+        <img src="./IMG-20261205-WA0081.jpg" alt="Memory 2" class="w-full aspect-square object-cover rounded-xl bg-[#e8d5c0]" />
+        <img src="./IMG-20261208-WA0112.jpg" alt="Memory 3" class="w-full aspect-square object-cover rounded-xl bg-[#e8d5c0]" />
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="view-music" class="view-section w-full rounded-3xl overflow-hidden parchment p-6 sm:p-10 flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h2 class="font-script text-4xl text-[#6b3324]">Soundtrack of 2026</h2>
+        <button type="button" data-target="view-home" class="nav-btn btn-back px-4 py-1.5 rounded-full text-sm">&larr; Kembali</button>
+      </div>
+      <p class="font-serif-vintage text-xl text-[#3d251b]">Lagu-lagu yang menemani perjalanan 2026 kita menuju 2027.</p>
+    </section>
+
+    <!-- FAVORITE -->
+    <section id="view-favorite" class="view-section w-full rounded-3xl overflow-hidden parchment p-6 sm:p-10 flex-col items-center gap-6 text-center">
+      <h2 class="font-script text-4xl text-[#6b3324]">Favorite Pic</h2>
+      <img src="./IMG-20261212-WA0024.jpg" alt="Favorite Pic" class="w-56 aspect-[4/5] object-cover rounded-2xl shadow-lg bg-[#e8d5c0]" />
+      <button type="button" data-target="view-home" class="nav-btn btn-back px-5 py-2 rounded-full text-sm">&larr; Kembali</button>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
+        const target = document.getElementById(targetId);
+        if (target) target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
