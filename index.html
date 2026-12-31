@@ -11,12 +11,10 @@
   <style>
     :root {
       --bg-espresso: #4e2a1e;
-      --bg-cocoa: #6b3e2e;
       --paper-cream: #fbf5e6;
       --paper-warm: #f3e6cc;
       --gold-accent: #c9a15d;
       --ink-brown: #3d251b;
-      --sage-accent: #556b4d;
     }
     * { box-sizing: border-box; }
     body {
@@ -27,10 +25,8 @@
       background-color: var(--bg-espresso);
       background-image:
         radial-gradient(rgba(255, 235, 205, 0.06) 1px, transparent 1px),
-        radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1px),
         linear-gradient(135deg, #5a3122 0%, #3f2117 100%);
-      background-size: 26px 26px, 26px 26px, 100% 100%;
-      background-position: 0 0, 13px 13px, 0 0;
+      background-size: 26px 26px, 100% 100%;
       overflow-x: hidden;
     }
     .font-script { font-family: 'Great Vibes', cursive; }
@@ -40,8 +36,7 @@
       background-color: #c8b28e;
       background-image:
         repeating-linear-gradient(90deg, rgba(107, 62, 46, 0.28) 0px, rgba(107, 62, 46, 0.28) 10px, transparent 10px, transparent 24px),
-        repeating-linear-gradient(0deg, rgba(107, 62, 46, 0.28) 0px, rgba(107, 62, 46, 0.28) 10px, transparent 10px, transparent 24px),
-        repeating-linear-gradient(90deg, rgba(251, 245, 230, 0.35) 0px, rgba(251, 245, 230, 0.35) 2px, transparent 2px, transparent 12px);
+        repeating-linear-gradient(0deg, rgba(107, 62, 46, 0.28) 0px, rgba(107, 62, 46, 0.28) 10px, transparent 10px, transparent 24px);
     }
     .polka-panel {
       background-color: #6b3324;
@@ -54,35 +49,21 @@
     }
     .parchment {
       background-color: var(--paper-cream);
-      background-image:
-        linear-gradient(rgba(139, 94, 52, 0.04) 1px, transparent 1px),
-        radial-gradient(circle at top left, rgba(201, 161, 93, 0.08), transparent 60%);
-      background-size: 100% 28px, 100% 100%;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(139, 94, 52, 0.18);
     }
-    .tape {
-      position: absolute;
-      width: 68px;
-      height: 22px;
-      background: rgba(243, 230, 204, 0.72);
-      border-left: 2px dashed rgba(139, 94, 52, 0.18);
-      border-right: 2px dashed rgba(139, 94, 52, 0.18);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      z-index: 15;
-    }
-    .view-section { display: none; }
+    .view-section { display: none; width: 100%; }
     .view-section.active { display: flex; }
     .cake-card {
-      background: rgba(84, 42, 28, 0.78);
+      background: rgba(84, 42, 28, 0.82);
       border: 1.5px solid var(--gold-accent);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      transition: transform 0.25s ease, background 0.25s ease;
+      transition: transform 0.2s ease, background 0.2s ease;
       cursor: pointer;
       touch-action: manipulation;
     }
     .cake-card:hover {
       transform: translateY(-4px) scale(1.02);
-      background: rgba(110, 56, 38, 0.92);
+      background: rgba(110, 56, 38, 0.94);
     }
     .btn-back {
       background: var(--paper-cream);
@@ -95,8 +76,7 @@
     .photo-slot {
       position: relative;
       overflow: hidden;
-      background-color: #ebe0cc;
-      background-image: linear-gradient(135deg, #f2e8d5 0%, #e1d1b5 100%);
+      background-color: #e8d5c0;
     }
     .photo-slot img {
       width: 100%;
@@ -107,112 +87,42 @@
     .heart-clip {
       clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(4deg); }
-    }
-    .animate-float { animation: floatSlow 4.2s ease-in-out infinite; }
-    @keyframes confettiFall {
-      0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.7; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(560px) rotate(280deg); opacity: 0; }
-    }
-    .confetti-piece {
-      position: absolute;
-      top: -12px;
-      border-radius: 2px;
-      pointer-events: none;
-      animation: confettiFall linear infinite;
-    }
   </style>
 </head>
 <body class="flex flex-col items-center justify-center min-h-screen p-3 sm:p-6 pb-16">
   <main class="w-full max-w-4xl relative flex items-center justify-center">
-    <!-- VIEW 1: HOME (3 KAD SAHAJA) -->
-    <section id="view-home" class="view-section active w-full relative rounded-3xl overflow-hidden shadow-2xl border border-[#c9a15d]/40 min-h-[500px] sm:min-h-[540px]" style="display:flex;">
-      <div class="hidden sm:block w-24 md:w-32 plaid-ribbon relative border-r-2 border-[#fbf5e6]/40 shrink-0">
-        <div class="absolute top-6 left-1/2 -translate-x-1/2 animate-float">
-          <svg width="56" height="44" viewBox="0 0 64 48" fill="none">
-            <path d="M32 24C20 10 6 10 6 24C6 36 20 36 32 24Z" fill="#fbf5e6" stroke="#b06b57" stroke-width="2.5"/>
-            <path d="M32 24C44 10 58 10 58 24C58 36 44 36 32 24Z" fill="#fbf5e6" stroke="#b06b57" stroke-width="2.5"/>
-            <circle cx="32" cy="24" r="6" fill="#d97b66" stroke="#7d3f31" stroke-width="2"/>
-            <path d="M27 29L18 44" stroke="#b06b57" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M37 29L46 44" stroke="#b06b57" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-80">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="#d97b66">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </div>
-      </div>
-
+    <!-- VIEW 1: HOME (3 KAD) -->
+    <section id="view-home" class="view-section active rounded-3xl overflow-hidden shadow-2xl border border-[#c9a15d]/40 min-h-[500px] sm:min-h-[540px]">
+      <div class="hidden sm:block w-24 md:w-32 plaid-ribbon relative border-r-2 border-[#fbf5e6]/40 shrink-0"></div>
       <div class="flex-1 relative bg-gradient-to-br from-[#643222] via-[#51261a] to-[#3f1c13] flex flex-col items-center justify-center px-6 py-12 sm:px-10 text-center">
-        <span class="confetti-piece w-2 h-3 bg-[#e5c47b]" style="left: 14%; animation-duration: 7.5s; animation-delay: 0s;"></span>
-        <span class="confetti-piece w-2.5 h-2 bg-[#f3e6cc]" style="left: 36%; animation-duration: 8.8s; animation-delay: 2.1s;"></span>
-        <span class="confetti-piece w-1.5 h-3 bg-[#c9a15d]" style="left: 62%; animation-duration: 6.9s; animation-delay: 1.2s;"></span>
-        <span class="confetti-piece w-2 h-2 bg-[#e5c47b]" style="left: 84%; animation-duration: 9.2s; animation-delay: 3.4s;"></span>
+        <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b] mb-1">2026 Memories &rarr; 2027</p>
+        <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)] leading-tight">Happy New Year 2027</h1>
 
-        <div class="tape -top-2 left-8 -rotate-12"></div>
-        <div class="tape -bottom-2 right-10 -rotate-6"></div>
-
-        <div class="relative z-10">
-          <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b] mb-1">2026 Memories &rarr; 2027</p>
-          <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)] leading-tight">Happy New Year 2027</h1>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full max-w-xl relative z-10">
-          <button type="button" data-target="view-letter" onclick="showView('view-letter')" class="nav-btn cake-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <path d="M12 50L52 26L68 38L28 62L12 50Z" fill="#fbf5e6"/>
-              <path d="M12 50L28 62V52L12 40V50Z" fill="#d97b66"/>
-              <path d="M28 62L68 38V28L28 52V62Z" fill="#f3dfc1"/>
-              <path d="M28 52L68 28L52 16L12 40L28 52Z" fill="#fffaf0"/>
-              <path d="M28 45L68 21" stroke="#d97b66" stroke-width="3"/>
-              <circle cx="40" cy="27" r="6" fill="#c9463b"/>
-              <path d="M36 22C38 19 42 19 44 22" stroke="#556b4d" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">2027 Letter</span>
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full max-w-xl">
+          <button type="button" data-target="view-letter" class="nav-btn cake-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2">
+            <span class="font-script text-3xl text-[#f3e6cc]">✉</span>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-base sm:text-lg">2027 Letter</span>
           </button>
 
-          <button type="button" data-target="view-gallery" onclick="showView('view-gallery')" class="nav-btn cake-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <rect x="18" y="42" width="44" height="20" rx="4" fill="#c9463b"/>
-              <rect x="18" y="38" width="44" height="8" rx="4" fill="#fffaf0"/>
-              <rect x="24" y="26" width="32" height="14" rx="4" fill="#b33d33"/>
-              <path d="M24 28C28 34 33 26 37 32C41 26 47 34 52 28C54 26 56 26 56 26V24C56 21.8 54.2 20 52 20H28C25.8 20 24 21.8 24 24V28Z" fill="#fffaf0"/>
-              <circle cx="40" cy="17" r="5" fill="#d94e43"/>
-              <circle cx="31" cy="20" r="3" fill="#e89a90"/>
-              <circle cx="49" cy="20" r="3" fill="#e89a90"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">2026 Memories</span>
+          <button type="button" data-target="view-gallery" class="nav-btn cake-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2">
+            <span class="font-script text-3xl text-[#f3e6cc]">📷</span>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-base sm:text-lg">2026 Memories</span>
           </button>
 
-          <button type="button" data-target="view-favorite" onclick="showView('view-favorite')" class="nav-btn cake-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2 group">
-            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
-              <rect x="16" y="14" width="48" height="54" rx="4" transform="rotate(-6 40 41)" fill="#fbf5e6" stroke="#c9a15d" stroke-width="2"/>
-              <rect x="21" y="20" width="38" height="34" rx="2" transform="rotate(-6 40 41)" fill="#e8d5c0"/>
-              <path d="M40 47l-1.2-1.1C34.2 41.8 31 38.9 31 35.4 31 32.6 33.2 30.5 35.9 30.5c1.5 0 3 .7 4.1 1.9 1.1-1.2 2.6-1.9 4.1-1.9 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-7.8 10.5L40 47z" fill="#c9463b" transform="rotate(-6 40 41)"/>
-            </svg>
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">Favorite Pic</span>
+          <button type="button" data-target="view-favorite" class="nav-btn cake-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2">
+            <span class="font-script text-3xl text-[#f3e6cc]">♥</span>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-base sm:text-lg">Favorite Pic</span>
           </button>
         </div>
 
-        <div class="mt-9 flex flex-col items-center relative z-10">
-          <p class="font-script text-2xl sm:text-3xl text-[#f3e6cc]">Click one to open for 2027 ✨</p>
-          <svg class="w-40 sm:w-56 h-5 text-[#c9a15d]" viewBox="0 0 200 20" fill="none">
-            <path d="M4 12C24 2 44 20 64 10C84 0 104 18 124 10C144 2 164 18 196 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
+        <p class="font-script text-2xl sm:text-3xl text-[#f3e6cc] mt-9">Click one to open for 2027 ✨</p>
       </div>
     </section>
 
-    <!-- VIEW 2: LETTER -->
-    <section id="view-letter" class="view-section w-full relative rounded-3xl overflow-hidden parchment min-h-[520px] flex-col md:flex-row" style="display:none;">
+    <!-- VIEW 2: LETTER (1 GAMBAR BERDUA) -->
+    <section id="view-letter" class="view-section rounded-3xl overflow-hidden parchment min-h-[520px] flex-col md:flex-row">
       <div class="w-full md:w-[38%] bg-[#556b4d] relative p-6 sm:p-8 flex flex-col items-center justify-center border-b-4 md:border-b-0 md:border-r-4 border-[#fbf5e6]">
         <div class="hidden md:block absolute top-0 -right-2 bottom-0 w-4 lace-border"></div>
-        <div class="tape top-3 left-4 -rotate-12"></div>
         <div class="bg-[#fbf5e6] p-3 pb-7 rounded-sm shadow-xl -rotate-2 max-w-[230px] w-full">
           <div class="photo-slot aspect-[4/5] w-full rounded-sm" data-slot="letter-photo"></div>
           <p class="font-script text-2xl text-center text-[#4e2a1e] mt-3">Untuk Cinta Saya</p>
@@ -222,21 +132,19 @@
         <div>
           <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324] mb-4">Dear 2027,</h2>
           <div class="font-serif-vintage text-base sm:text-lg md:text-xl leading-relaxed text-[#3d251b] space-y-3 max-h-[340px] overflow-y-auto pr-2">
-            <p>Khas untuk Nur Fatin Afiqah Binti Mohd Fauzi, wahai cinta yang manis dan cantik🥹🥹💕first of all, manja mintak maaf for everything kesalahan manja yang buatkan sayang moody and merajuk always tak jaga perasaan cinta🥹🥹, lagi ii time akhir tahun ni malam ni i tak dapat nak kotakan janji i untuk keluar dengan cinta😔☹️☹️manja mintak maaf sangat ii🫠🫠manja rasa serba salah sebab dah janji tapi tak tunaikan😭😭🙏🙏.</p>
-            <p>Untuk akhir tahun 2026, i bersyukur and happy sangat ii dapat bertemu dengan cinta, pengakhiran tahun yang i bersyukur dapat jumpa dengan cinta🥹🥹🫶 dan juga permulaan tahun 2027 dengan cinta🥹💕💕i bersyukur sangat ii🥹🥹🫶. So everything i will usaha untuk halalkan cinta. And i mintak maaf kalau i lambat jumpa dengan you, kalau i jumpa awal maybe kita akan dapat spendtime lama ii☹️☹️ but anyway i akan cuba untuk bercuti kadang ii dengan cinta nanti okeyy.</p>
-            <p>I just mintak satu je, just love me okey and jangan tinggalkan i🥲🥲i takut i sayang you and you tinggalkan i🫠🫠 i sayang you sangat ii so please i lovee you in the deep in my heart🩷 jangan cari orang lain tau☹️☹️🥲. I'm sorry jugak kalau i suruh itu suruh ini, jeles tu pastu kadang moody i suruh ni kadang i tersalah cakap, i pun manusia yang belajar untuk mengenal cinta, so mohon cinta mampu bersabar okey🥹🥹🫶i cuba jadi yang terbaik and the best for you✨✨🥹.</p>
-            <p>i wanna say yang i sayanggg sangat ii dekat cinta, I NAK KAWIN DENGAN PEREMPUAN YANG BERNAMA NUR FATIN AFIQAH BINTI MOHD FAUZI 🥹✨🩷. Sayang pun jangan pernah tau simpan apa ii daripada i , everything just tell je okey , everything apa ii bgtau je , i suka you bercerita, i suka tengok you, i suka everything about cinta🥹🥹🫶✨so jangan ragu ii or takut untuk cite dekat i tau sayang. I mintak maaf kalau i bebel panjang but i just cite daripada keikhlasan hati i🥹🫶 I SAYANG YOU WAHAI CINTA MANIS SAYA NUR FATIN AFIQAH BINTI MOHD FAUZI ✨🩷</p>
-            <p class="italic text-[#6b3324] pt-2">Yang benar,<br />Muhammad Najmi<br />( the only manja and baby cinta🥹🫶)</p>
+            <p>Khas untuk Nur Fatin Afiqah Binti Mohd Fauzi, wahai cinta yang manis dan cantik. First of all, manja mintak maaf atas segala kesalahan manja yang buatkan sayang moody dan merajuk, serta malam ni manja tak dapat kotakan janji untuk keluar dengan cinta.</p>
+            <p>Untuk akhir tahun 2026, i bersyukur dan happy sangat dapat bertemu dengan cinta, dan melangkah ke permulaan 2027 bersama cinta. Insya-Allah i akan terus usaha untuk halalkan cinta.</p>
+            <p class="italic text-[#6b3324] pt-2">Yang benar,<br />Muhammad Najmi</p>
           </div>
         </div>
         <div class="mt-8 flex justify-end">
-          <button type="button" data-target="view-home" onclick="showView('view-home')" class="nav-btn btn-back rounded-full px-6 py-2 font-serif-vintage italic text-base">&larr; Back</button>
+          <button type="button" data-target="view-home" class="nav-btn btn-back rounded-full px-6 py-2 font-serif-vintage italic text-base">&larr; Back</button>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: GALLERY -->
-    <section id="view-gallery" class="view-section w-full relative rounded-3xl overflow-hidden parchment min-h-[520px] flex-col md:flex-row" style="display:none;">
+    <!-- VIEW 3: GALLERY (GAMBAR BERDUA) -->
+    <section id="view-gallery" class="view-section rounded-3xl overflow-hidden parchment min-h-[520px] flex-col md:flex-row">
       <div class="w-full md:w-[34%] polka-panel p-6 flex flex-row md:flex-col items-center justify-center gap-5 border-b-4 md:border-b-0 md:border-r-4 border-[#fbf5e6]">
         <div class="photo-slot w-28 h-32 sm:w-36 sm:h-40 rounded-[50%] border-4 border-[#fbf5e6] shadow-lg" data-slot="gal-oval-1"></div>
         <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
@@ -252,87 +160,172 @@
           <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-xl mx-auto"></div>
         </div>
         <div class="mt-8 flex justify-end">
-          <button type="button" data-target="view-home" onclick="showView('view-home')" class="nav-btn btn-back rounded-full px-6 py-2 font-serif-vintage italic text-base">&larr; Back</button>
+          <button type="button" data-target="view-home" class="nav-btn btn-back rounded-full px-6 py-2 font-serif-vintage italic text-base">&larr; Back</button>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 4: FAVORITE PIC (6 gambar solo) -->
-    <section id="view-favorite" class="view-section w-full relative rounded-3xl overflow-hidden parchment min-h-[520px] flex-col p-6 sm:p-10 gap-6" style="display:none;">
+    <!-- VIEW 4: FAVORITE PIC (6 GAMBAR SOLO) -->
+    <section id="view-favorite" class="view-section rounded-3xl overflow-hidden parchment min-h-[520px] flex-col p-6 sm:p-10 gap-6">
       <div class="flex items-center justify-between">
         <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324]">Favorite Pic</h2>
-        <button type="button" data-target="view-home" onclick="showView('view-home')" class="nav-btn btn-back rounded-full px-5 py-2 font-serif-vintage italic text-base">&larr; Back</button>
+        <button type="button" data-target="view-home" class="nav-btn btn-back rounded-full px-5 py-2 font-serif-vintage italic text-base">&larr; Back</button>
       </div>
       <div id="favoriteGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
     </section>
   </main>
 
   <script>
-    function showView(targetId) {
-      const sections = document.querySelectorAll('.view-section');
-      sections.forEach((sec) => {
-        sec.classList.remove('active');
-        sec.style.display = 'none';
+    (function () {
+      const SOLO_FOLDER = 'Gambar sorang';
+
+      // Gantikan 6 nama fail di bawah dengan nama sebenar di dalam folder "Gambar sorang"
+      const FAVORITE_FILES = [
+        'NAMA_GAMBAR_1.jpg',
+        'NAMA_GAMBAR_2.jpg',
+        'NAMA_GAMBAR_3.jpg',
+        'NAMA_GAMBAR_4.jpg',
+        'NAMA_GAMBAR_5.jpg',
+        'NAMA_GAMBAR_6.jpg'
+      ];
+
+      // Senarai gambar berdua di root repositori Memori
+      const GALLERY_FILES = [
+        'IMG-20261205-WA0079.jpg',
+        'IMG-20261205-WA0081.jpg',
+        'IMG-20261208-WA0112.jpg',
+        'IMG-20261212-WA0024.jpg',
+        'IMG-20261214-WA0051.jpg',
+        'IMG-20261214-WA0053.jpg',
+        'IMG-20261214-WA0055.jpg',
+        'IMG-20261214-WA0150.jpg',
+        'IMG-20261214-WA0164.jpg',
+        'IMG-20261214-WA0180.jpg',
+        'IMG-20261214-WA0186.jpg',
+        'IMG-20261214-WA0210.jpg',
+        'IMG-20261215-WA0326.jpg',
+        'IMG-20261215-WA0346.jpg',
+        'IMG-20261216-WA0101.jpg',
+        'IMG-20261222-WA0020.jpg',
+        'IMG-20261224-WA0070.jpg',
+        'IMG-20261224-WA0071.jpg',
+        'IMG-20261228-WA0054.jpg'
+      ];
+
+      function makePlaceholderDataUrl(label) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 480;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#f3e6cc';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#c9a15d';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+        ctx.fillStyle = '#4e2a1e';
+        ctx.font = 'italic 32px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, canvas.width / 2, canvas.height / 2);
+        return canvas.toDataURL('image/png');
+      }
+
+      function attachImg(slot, candidates, alt, fallbackLabel) {
+        if (!slot) return;
+        slot.innerHTML = '';
+        const img = document.createElement('img');
+        img.alt = alt;
+        img.loading = 'eager';
+
+        let idx = 0;
+        function tryNext() {
+          if (idx < candidates.length) {
+            const nextSrc = candidates[idx++];
+            img.src = nextSrc;
+          } else {
+            img.onerror = null;
+            img.src = makePlaceholderDataUrl(fallbackLabel);
+          }
+        }
+        img.onerror = tryNext;
+        tryNext();
+        slot.appendChild(img);
+      }
+
+      function showView(targetId) {
+        const sections = document.querySelectorAll('.view-section');
+        sections.forEach((sec) => sec.classList.remove('active'));
+        const target = document.getElementById(targetId);
+        if (target) target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.nav-btn');
+        if (!btn) return;
+        const targetId = btn.getAttribute('data-target');
+        if (targetId) {
+          e.preventDefault();
+          showView(targetId);
+        }
       });
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.classList.add('active');
-        target.style.display = 'flex';
+
+      attachImg(
+        document.querySelector('[data-slot="letter-photo"]'),
+        ['./IMG-20261214-WA0055.jpg', './IMG-20261214-WA0053.jpg'],
+        'Gambar kami berdua',
+        'Letter Photo'
+      );
+
+      attachImg(
+        document.querySelector('[data-slot="gal-oval-1"]'),
+        ['./IMG-20261214-WA0150.jpg', './IMG-20261214-WA0051.jpg'],
+        'Foto 1',
+        'Foto 1'
+      );
+
+      attachImg(
+        document.querySelector('[data-slot="gal-heart"]'),
+        ['./IMG-20261214-WA0164.jpg', './IMG-20261214-WA0055.jpg'],
+        'Hati',
+        'Hati'
+      );
+
+      const galleryGrid = document.getElementById('galleryGrid');
+      if (galleryGrid) {
+        GALLERY_FILES.forEach((file, i) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm';
+          const slot = document.createElement('div');
+          slot.className = 'photo-slot aspect-square w-full rounded-sm';
+          attachImg(slot, [`./${encodeURI(file)}`], `Memory ${i + 1}`, `Kenangan #${i + 1}`);
+          card.appendChild(slot);
+          galleryGrid.appendChild(card);
+        });
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
 
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.nav-btn');
-      if (!btn) return;
-      const targetId = btn.getAttribute('data-target');
-      if (targetId) {
-        e.preventDefault();
-        showView(targetId);
+      const favoriteGrid = document.getElementById('favoriteGrid');
+      if (favoriteGrid) {
+        FAVORITE_FILES.forEach((file, i) => {
+          const card = document.createElement('figure');
+          card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm border border-[#c9a15d]/40';
+          const slot = document.createElement('div');
+          slot.className = 'photo-slot aspect-[4/5] w-full rounded-sm';
+          const fallbackRoot = GALLERY_FILES[i % GALLERY_FILES.length];
+          attachImg(
+            slot,
+            [`./${encodeURI(SOLO_FOLDER)}/${encodeURI(file)}`, `./${encodeURI(fallbackRoot)}`],
+            `Favorite ${i + 1}`,
+            `Favorite #${i + 1}`
+          );
+          const cap = document.createElement('figcaption');
+          cap.className = 'font-hand text-center text-sm text-[#4e2a1e] mt-2';
+          cap.textContent = `Favorite #${i + 1}`;
+          card.appendChild(slot);
+          card.appendChild(cap);
+          favoriteGrid.appendChild(card);
+        });
       }
-    });
-
-    const SOLO_FOLDER = 'Gambar sorang';
-    const FAVORITE_FILES = [
-      'NAMA_GAMBAR_1.jpg',
-      'NAMA_GAMBAR_2.jpg',
-      'NAMA_GAMBAR_3.jpg',
-      'NAMA_GAMBAR_4.jpg',
-      'NAMA_GAMBAR_5.jpg',
-      'NAMA_GAMBAR_6.jpg'
-    ];
-    const GALLERY_FILES = [
-      'IMG-20261205-WA0079.jpg', 'IMG-20261205-WA0081.jpg', 'IMG-20261208-WA0112.jpg',
-      'IMG-20261212-WA0024.jpg', 'IMG-20261214-WA0051.jpg', 'IMG-20261214-WA0053.jpg',
-      'IMG-20261214-WA0055.jpg', 'IMG-20261214-WA0150.jpg', 'IMG-20261214-WA0164.jpg',
-      'IMG-20261214-WA0180.jpg', 'IMG-20261214-WA0186.jpg', 'IMG-20261214-WA0210.jpg',
-      'IMG-20261215-WA0326.jpg', 'IMG-20261215-WA0346.jpg', 'IMG-20261216-WA0101.jpg',
-      'IMG-20261222-WA0020.jpg', 'IMG-20261224-WA0070.jpg', 'IMG-20261224-WA0071.jpg',
-      'IMG-20261228-WA0054.jpg'
-    ];
-
-    function attachImg(slot, src, alt, fallbackText) {
-      if (!slot) return;
-      slot.innerHTML = '';
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = alt;
-      img.loading = 'lazy';
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = `https://placehold.co/480x600/f3e6cc/4e2a1e?text=${encodeURIComponent(fallbackText)}`;
-      };
-      slot.appendChild(img);
-    }
-
-    attachImg(document.querySelector('[data-slot="letter-photo"]'), './IMG-20261214-WA0055.jpg', 'Letter Photo', 'Letter');
-    attachImg(document.querySelector('[data-slot="gal-oval-1"]'), './IMG-20261214-WA0150.jpg', 'Foto 1', 'Foto 1');
-    attachImg(document.querySelector('[data-slot="gal-heart"]'), './IMG-20261214-WA0164.jpg', 'Hati', 'Hati');
-
-    const galleryGrid = document.getElementById('galleryGrid');
-    if (galleryGrid) {
-      GALLERY_FILES.slice(0, 6).forEach((file, i) => {
-        const card = document.createElement('div');
-        card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm';
-        const slot = document.createElement('div');
-       
+    })();
+  </script>
+</body>
+</html>
