@@ -79,7 +79,10 @@
       transition: transform 0.25s ease, background 0.25s ease;
       cursor: pointer;
     }
-    .cake-card:hover { transform: translateY(-4px) scale(1.02); background: rgba(110, 56, 38, 0.92); }
+    .cake-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      background: rgba(110, 56, 38, 0.92);
+    }
     .btn-back {
       background: var(--paper-cream);
       color: var(--bg-espresso);
@@ -89,15 +92,41 @@
     }
     .photo-slot {
       position: relative;
-      cursor: pointer;
       overflow: hidden;
       background-color: #ebe0cc;
+      background-image: linear-gradient(135deg, #f2e8d5 0%, #e1d1b5 100%);
     }
-    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .heart-clip {
       clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
     }
-    @keyframes eqPulse { 0%, 100% { height: 6px; } 50% { height: 18px; } }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+    .animate-float { animation: floatSlow 4.2s ease-in-out infinite; }
+    @keyframes confettiFall {
+      0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(560px) rotate(280deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiFall linear infinite;
+    }
+    @keyframes eqPulse {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
     .eq-bar { width: 3px; height: 6px; background: #1ed760; border-radius: 99px; }
     .playing .eq-bar:nth-child(1) { animation: eqPulse 0.7s ease-in-out infinite 0s; }
     .playing .eq-bar:nth-child(2) { animation: eqPulse 0.6s ease-in-out infinite 0.18s; }
@@ -105,34 +134,98 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-center min-h-screen p-3 sm:p-6 pb-16">
-  <input id="imageInput" type="file" accept="image/*" class="hidden" />
   <input id="audioInput" type="file" accept="audio/*" class="hidden" />
 
   <main class="w-full max-w-4xl relative flex items-center justify-center">
     <!-- VIEW 1: HOME -->
-    <section id="view-home" class="view-section active w-full relative rounded-3xl overflow-hidden shadow-2xl border border-[#c9a15d]/40 min-h-[500px]">
-      <div class="hidden sm:block w-24 md:w-32 plaid-ribbon relative border-r-2 border-[#fbf5e6]/40 shrink-0"></div>
+    <section id="view-home" class="view-section active w-full relative rounded-3xl overflow-hidden shadow-2xl border border-[#c9a15d]/40 min-h-[500px] sm:min-h-[540px]">
+      <div class="hidden sm:block w-24 md:w-32 plaid-ribbon relative border-r-2 border-[#fbf5e6]/40 shrink-0">
+        <div class="absolute top-6 left-1/2 -translate-x-1/2 animate-float">
+          <svg width="56" height="44" viewBox="0 0 64 48" fill="none">
+            <path d="M32 24C20 10 6 10 6 24C6 36 20 36 32 24Z" fill="#fbf5e6" stroke="#b06b57" stroke-width="2.5"/>
+            <path d="M32 24C44 10 58 10 58 24C58 36 44 36 32 24Z" fill="#fbf5e6" stroke="#b06b57" stroke-width="2.5"/>
+            <circle cx="32" cy="24" r="6" fill="#d97b66" stroke="#7d3f31" stroke-width="2"/>
+            <path d="M27 29L18 44" stroke="#b06b57" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M37 29L46 44" stroke="#b06b57" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-80">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#d97b66">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+
       <div class="flex-1 relative bg-gradient-to-br from-[#643222] via-[#51261a] to-[#3f1c13] flex flex-col items-center justify-center px-6 py-12 sm:px-10 text-center">
+        <span class="confetti-piece w-2 h-3 bg-[#e5c47b]" style="left: 14%; animation-duration: 7.5s; animation-delay: 0s;"></span>
+        <span class="confetti-piece w-2.5 h-2 bg-[#f3e6cc]" style="left: 36%; animation-duration: 8.8s; animation-delay: 2.1s;"></span>
+        <span class="confetti-piece w-1.5 h-3 bg-[#c9a15d]" style="left: 62%; animation-duration: 6.9s; animation-delay: 1.2s;"></span>
+        <span class="confetti-piece w-2 h-2 bg-[#e5c47b]" style="left: 84%; animation-duration: 9.2s; animation-delay: 3.4s;"></span>
+
         <div class="tape -top-2 left-8 -rotate-12"></div>
         <div class="tape -bottom-2 right-10 -rotate-6"></div>
-        <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b] mb-1">2026 Memories &rarr; 2027</p>
-        <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] leading-tight">Happy New Year 2027</h1>
 
-        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-2xl">
-          <button type="button" data-target="view-letter" class="nav-btn cake-card rounded-2xl p-4 flex flex-col items-center gap-2">
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">2027 Letter</span>
+        <div class="relative z-10">
+          <p class="font-serif-vintage italic tracking-[0.22em] uppercase text-xs sm:text-sm text-[#e5c47b] mb-1">2026 Memories &rarr; 2027</p>
+          <h1 class="font-script text-5xl sm:text-7xl text-[#fbf5e6] drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)] leading-tight">Happy New Year 2027</h1>
+        </div>
+
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 w-full max-w-2xl relative z-10">
+          <button type="button" data-target="view-letter" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+              <path d="M12 50L52 26L68 38L28 62L12 50Z" fill="#fbf5e6"/>
+              <path d="M12 50L28 62V52L12 40V50Z" fill="#d97b66"/>
+              <path d="M28 62L68 38V28L28 52V62Z" fill="#f3dfc1"/>
+              <path d="M28 52L68 28L52 16L12 40L28 52Z" fill="#fffaf0"/>
+              <path d="M28 45L68 21" stroke="#d97b66" stroke-width="3"/>
+              <circle cx="40" cy="27" r="6" fill="#c9463b"/>
+              <path d="M36 22C38 19 42 19 44 22" stroke="#556b4d" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">2027 Letter</span>
           </button>
-          <button type="button" data-target="view-gallery" class="nav-btn cake-card rounded-2xl p-4 flex flex-col items-center gap-2">
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">2026 Memories</span>
+
+          <button type="button" data-target="view-gallery" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+              <rect x="18" y="42" width="44" height="20" rx="4" fill="#c9463b"/>
+              <rect x="18" y="38" width="44" height="8" rx="4" fill="#fffaf0"/>
+              <rect x="24" y="26" width="32" height="14" rx="4" fill="#b33d33"/>
+              <path d="M24 28C28 34 33 26 37 32C41 26 47 34 52 28C54 26 56 26 56 26V24C56 21.8 54.2 20 52 20H28C25.8 20 24 21.8 24 24V28Z" fill="#fffaf0"/>
+              <circle cx="40" cy="17" r="5" fill="#d94e43"/>
+              <circle cx="31" cy="20" r="3" fill="#e89a90"/>
+              <circle cx="49" cy="20" r="3" fill="#e89a90"/>
+            </svg>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">2026 Memories</span>
           </button>
-          <button type="button" data-target="view-music" class="nav-btn cake-card rounded-2xl p-4 flex flex-col items-center gap-2">
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">Soundtrack of 2026</span>
+
+          <button type="button" data-target="view-music" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+              <ellipse cx="40" cy="52" rx="24" ry="11" fill="#e8c8c0"/>
+              <path d="M18 49C18 32 28 24 40 24C52 24 62 32 62 49C62 56 52 60 40 60C28 60 18 56 18 49Z" fill="#fff4eb"/>
+              <path d="M32 30C35 22 45 22 48 30C44 35 36 35 32 30Z" fill="#d9534f"/>
+              <circle cx="33" cy="46" r="2.2" fill="#4e2a1e"/>
+              <circle cx="47" cy="46" r="2.2" fill="#4e2a1e"/>
+              <ellipse cx="28" cy="50" rx="3" ry="1.8" fill="#f0a8a2"/>
+              <ellipse cx="52" cy="50" rx="3" ry="1.8" fill="#f0a8a2"/>
+            </svg>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">Soundtrack of 2026</span>
           </button>
-          <button type="button" data-target="view-favorite" class="nav-btn cake-card rounded-2xl p-4 flex flex-col items-center gap-2">
-            <span class="font-serif-vintage italic text-[#fbf5e6] text-sm sm:text-base">Favorite Pic</span>
+
+          <button type="button" data-target="view-favorite" class="nav-btn cake-card rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-center gap-2 group">
+            <svg class="w-14 h-14 sm:w-20 sm:h-20 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 80 80" fill="none">
+              <rect x="16" y="14" width="48" height="54" rx="4" transform="rotate(-6 40 41)" fill="#fbf5e6" stroke="#c9a15d" stroke-width="2"/>
+              <rect x="21" y="20" width="38" height="34" rx="2" transform="rotate(-6 40 41)" fill="#e8d5c0"/>
+              <path d="M40 47l-1.2-1.1C34.2 41.8 31 38.9 31 35.4 31 32.6 33.2 30.5 35.9 30.5c1.5 0 3 .7 4.1 1.9 1.1-1.2 2.6-1.9 4.1-1.9 2.7 0 4.9 2.1 4.9 4.9 0 3.5-3.2 6.4-7.8 10.5L40 47z" fill="#c9463b" transform="rotate(-6 40 41)"/>
+            </svg>
+            <span class="font-serif-vintage italic text-[#fbf5e6] text-xs sm:text-base">Favorite Pic</span>
           </button>
         </div>
-        <p class="font-script text-2xl sm:text-3xl text-[#f3e6cc] mt-9">Click one to open for 2027 ✨</p>
+
+        <div class="mt-9 flex flex-col items-center relative z-10">
+          <p class="font-script text-2xl sm:text-3xl text-[#f3e6cc]">Click one to open for 2027 ✨</p>
+          <svg class="w-40 sm:w-56 h-5 text-[#c9a15d]" viewBox="0 0 200 20" fill="none">
+            <path d="M4 12C24 2 44 20 64 10C84 0 104 18 124 10C144 2 164 18 196 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -142,9 +235,7 @@
         <div class="hidden md:block absolute top-0 -right-2 bottom-0 w-4 lace-border"></div>
         <div class="tape top-3 left-4 -rotate-12"></div>
         <div class="bg-[#fbf5e6] p-3 pb-7 rounded-sm shadow-xl -rotate-2 max-w-[230px] w-full">
-          <div class="photo-slot aspect-[4/5] w-full rounded-sm" data-slot="letter-photo">
-            <img id="letterImg" src="./IMG-20261214-WA0055.jpg" alt="Nur Fatin Afiqah & Muhammad Najmi" onerror="this.onerror=null;this.src='https://placehold.co/480x600/f3e6cc/4e2a1e?text=Letter+Photo';" />
-          </div>
+          <div class="photo-slot aspect-[4/5] w-full rounded-sm" data-slot="letter-photo"></div>
           <p class="font-script text-2xl text-center text-[#4e2a1e] mt-3">Untuk Cinta Saya</p>
         </div>
       </div>
@@ -219,109 +310,4 @@
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
-            <span id="audioLabel" class="text-xs text-white/75 truncate">Demo timer (no MP3 attached)</span>
-            <button id="uploadAudioBtn" type="button" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full">Upload MP3</button>
-          </div>
-        </div>
-        <audio id="bgAudio" class="hidden"></audio>
-        <button type="button" data-target="view-home" class="nav-btn btn-back rounded-full px-6 py-2 font-serif-vintage italic text-base self-start">&larr; Back</button>
-      </div>
-      <div class="flex items-center justify-center gap-4 shrink-0">
-        <div class="bg-[#5b2d1f] p-2.5 pb-6 rounded-sm shadow-xl rotate-3 flex flex-col gap-2.5 w-28 sm:w-32">
-          <div class="photo-slot aspect-[4/3] w-full bg-[#fbf5e6]" data-slot="strip-1"></div>
-          <div class="photo-slot aspect-[4/3] w-full bg-[#fbf5e6]" data-slot="strip-2"></div>
-          <div class="photo-slot aspect-[4/3] w-full bg-[#fbf5e6]" data-slot="strip-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 5: FAVORITE PIC (6 gambar solo) -->
-    <section id="view-favorite" class="view-section w-full relative rounded-3xl overflow-hidden parchment min-h-[520px] flex-col p-6 sm:p-10 gap-6">
-      <div class="flex items-center justify-between">
-        <h2 class="font-script text-4xl sm:text-5xl text-[#6b3324]">Favorite Pic</h2>
-        <button type="button" data-target="view-home" class="nav-btn btn-back rounded-full px-5 py-2 font-serif-vintage italic text-base">&larr; Back</button>
-      </div>
-      <div id="favoriteGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
-    </section>
-  </main>
-
-  <script>
-    const SOLO_FOLDER = 'Gambar sorang';
-    const FAVORITE_FILES = [
-      'NAMA_GAMBAR_1.jpg',
-      'NAMA_GAMBAR_2.jpg',
-      'NAMA_GAMBAR_3.jpg',
-      'NAMA_GAMBAR_4.jpg',
-      'NAMA_GAMBAR_5.jpg',
-      'NAMA_GAMBAR_6.jpg'
-    ];
-    const GALLERY_FILES = [
-      'IMG-20261205-WA0079.jpg', 'IMG-20261205-WA0081.jpg', 'IMG-20261208-WA0112.jpg',
-      'IMG-20261212-WA0024.jpg', 'IMG-20261214-WA0051.jpg', 'IMG-20261214-WA0053.jpg',
-      'IMG-20261214-WA0055.jpg', 'IMG-20261214-WA0150.jpg', 'IMG-20261214-WA0164.jpg',
-      'IMG-20261214-WA0180.jpg', 'IMG-20261214-WA0186.jpg', 'IMG-20261214-WA0210.jpg',
-      'IMG-20261215-WA0326.jpg', 'IMG-20261215-WA0346.jpg', 'IMG-20261216-WA0101.jpg',
-      'IMG-20261222-WA0020.jpg', 'IMG-20261224-WA0070.jpg', 'IMG-20261224-WA0071.jpg',
-      'IMG-20261228-WA0054.jpg'
-    ];
-
-    function attachImg(slot, src, alt, fallbackText) {
-      if (!slot) return;
-      slot.innerHTML = '';
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = alt;
-      img.loading = 'lazy';
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = `https://placehold.co/480x600/f3e6cc/4e2a1e?text=${encodeURIComponent(fallbackText)}`;
-      };
-      slot.appendChild(img);
-    }
-
-    attachImg(document.querySelector('[data-slot="gal-oval-1"]'), './IMG-20261214-WA0150.jpg', 'Foto 1', 'Foto 1');
-    attachImg(document.querySelector('[data-slot="gal-heart"]'), './IMG-20261214-WA0164.jpg', 'Hati', 'Hati');
-    attachImg(document.querySelector('[data-slot="album-cover"]'), './IMG-20261224-WA0070.jpg', 'Cover', 'Cover');
-    attachImg(document.querySelector('[data-slot="strip-1"]'), './IMG-20261215-WA0326.jpg', 'Strip 1', 'Strip 1');
-    attachImg(document.querySelector('[data-slot="strip-2"]'), './IMG-20261222-WA0020.jpg', 'Strip 2', 'Strip 2');
-    attachImg(document.querySelector('[data-slot="strip-3"]'), './IMG-20261228-WA0054.jpg', 'Strip 3', 'Strip 3');
-
-    const galleryGrid = document.getElementById('galleryGrid');
-    GALLERY_FILES.slice(0, 6).forEach((file, i) => {
-      const card = document.createElement('div');
-      card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm';
-      const slot = document.createElement('div');
-      slot.className = 'photo-slot aspect-square w-full rounded-sm';
-      attachImg(slot, `./${encodeURI(file)}`, `Memory ${i + 1}`, `Foto ${i + 2}`);
-      card.appendChild(slot);
-      galleryGrid.appendChild(card);
-    });
-
-    const favoriteGrid = document.getElementById('favoriteGrid');
-    FAVORITE_FILES.forEach((file, i) => {
-      const card = document.createElement('figure');
-      card.className = 'bg-white p-2 pb-4 shadow-md rounded-sm border border-[#c9a15d]/40';
-      const slot = document.createElement('div');
-      slot.className = 'photo-slot aspect-[4/5] w-full rounded-sm';
-      attachImg(slot, `./${encodeURI(SOLO_FOLDER)}/${encodeURI(file)}`, `Favorite ${i + 1}`, `Solo ${i + 1}`);
-      const cap = document.createElement('figcaption');
-      cap.className = 'font-hand text-center text-sm text-[#4e2a1e] mt-2';
-      cap.textContent = `Favorite #${i + 1}`;
-      card.appendChild(slot);
-      card.appendChild(cap);
-      favoriteGrid.appendChild(card);
-    });
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = btn.getAttribute('data-target');
-        document.querySelectorAll('.view-section').forEach((s) => s.classList.remove('active'));
-        const target = document.getElementById(targetId);
-        if (target) target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    const audio = document.getElementById('bgAudio');
-    const audioInput = document.getElementById('audioIn
+            <span id="audioLabel" cl
